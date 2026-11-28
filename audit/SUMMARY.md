@@ -1,4 +1,4 @@
-# Audyt GielDarek — 2026-11-27T21:54:30Z
+# Audyt GielDarek — 2026-11-28T14:48:21Z
 
 **Wdrożenie:** kod 2036d22 (zbud. 2026-11-27T21:50Z) · duże zakłady (conviction): true · sufit ryzyka 6.0%
 
