@@ -37,6 +37,19 @@ czy realne $1k — te same %).
 
 > Dopisywany co tydzień przez nadzór. Najnowszy na górze.
 
+### Tydzień 8 — 2026-11-29 (STARY build się wypłukał; NOWY build = cisza, bo rynek leci w dół — poprawnie)
+**Główny wniosek: strata to STARE zachowanie, a obecna bezczynność jest UZASADNIONA tapem, nie bugiem.**
+- **Stan konta:** equity **€209,32** (w tym niezarejestrowana wpłata €100 — `deposits_usd_lifetime=0`, ale peak zahealował do €209, podłoga dynamiczna ~€171 działa). Wszystko w gotówce, **0 otwartych pozycji**. Silnik żywy, nie-halt, rekoncyliacja OK, build `2036d22`.
+- **Trafność / realized:** **17 zamknięć, 5 zielonych / 12 czerwonych (29%), realized −€4,06** (≈ −2% kapitału). Fee łącznie €0,89.
+- **vs „trzymanie BTC":** **n/d** (próbka niewystarczająca, `sample_sufficient=false`).
+- **Koncentracja:** strata skupiona w stop/pompach — **PROS sam −€2,73 = 2/3 całej straty**; dokładka MOODENG/BLUR/VVV −7%/JUP −6,5%. Wszystko kupowane na **RSI 75-81 ("momentum")** i na illiquid pompach — czyli DOKŁADNIE to, co nowy build zabija.
+- **Stary vs nowy build (przełom diagnozy):** przed fixem (25-26.11) silnik logował **108 intencji kupna/dobę**, hamowany tylko limitem 5 wejść/dzień. Po wdrożeniu `2036d22` (27.11 21:50Z): **0 intencji wejścia przez 3,3 dnia.** Fix drastycznie zadziałał.
+- **Czy cisza = za ciasne bramki? NIE.** Żywy RSI-14 dla 40 par uniwersum (29.11): **veto >65 = 1 para**, strefa kupna 40-65 = 9 par, **słabe <40 (spadają) = 29/40**. Rynek alt w szerokim trendzie spadkowym (F&G 11, VIX 35,9, S&P −8,6%). Silnik **słusznie nie łapie spadających noży** — veto kontrariańskie prawie nic nie tnie, to konfluencja/trend odrzuca słabe pullbacki w down-tapie.
+- **Dostrojono w tym tygodniu (oba 27.11, backtest-poparte):** profit-lock arm 3%→1% (traf. 76→83% w teście), filtr płynności skanera $200k→$50k (58 par +57% vs 27 par +42%). **Bez dalszego luzowania** — dowodu na „za ciasno" brak, a tape risk-off.
+- **Luka obserwowalności (następny krok):** silnik NIE loguje, czemu kandydat odpada PRZED etapem decyzji (tylko uformowane BUY/SELL trafiają do `decisions.json`). Dlatego powód ciszy musiałem wywnioskować z żywego RSI, nie odczytać z audytu. Propozycja: dołożyć log zbiorczy odrzuceń per-bramka (bezpieczna zmiana obserwowalności, nie luzowanie zabezpieczeń).
+
+**Kryteria GO-LIVE — nadal NIE spełnione:** 17 < 50 zamknięć, vs-BTC niemierzalne, wynik niesiony przez koncentrację strat. Werdykt tygodnia: **bez pogorszenia; fix trafił w to, co krwawiło; za mała próba po-fixowa, żeby orzec poprawę. Downside pilnuje podłoga ~€171.**
+
 ### Tydzień 7 — 2026-11-22 (PRZEŁOM: migracja na Kraken + WEJŚCIE NA ŻYWO €120 — paper zakończony decyzją właściciela)
 **Największa zmiana całego dziennika: skończył się paper.** W tym tygodniu (1) pełna
 migracja Alpaca→Kraken (spot EUR, realne monety, bez dźwigni/futures), (2) czysty
