@@ -50,6 +50,15 @@ czy realne $1k — te same %).
 
 **Kryteria GO-LIVE — nadal NIE spełnione:** 17 < 50 zamknięć, vs-BTC niemierzalne, wynik niesiony przez koncentrację strat. Werdykt tygodnia: **bez pogorszenia; fix trafił w to, co krwawiło; za mała próba po-fixowa, żeby orzec poprawę. Downside pilnuje podłoga ~€171.**
 
+**Analiza strategiczna 29.11 (odpowiedź na 3 pomysły właściciela: bear-mode / szybkie liczne transakcje / Sonnet w rutynie).** Backtest harness, 18 płynnych par /EUR, ~2 lata, prowizja+poślizg:
+- **Obecna konfiguracja: +43,3% przy BTC −40,7% = +84% alpha, trafność 87% (20W/3L), DD 4,65%, bije BTC 2/2 lata.** Ale kluczowe: **23 transakcje w 2 lata (~1,2/mies), 16% czasu w rynku.**
+- **Edge = RZADKOŚĆ + SELEKCJA + gotówka, nie aktywność.** Ten sam rdzeń „bierz każdy sygnał" (1232 trejdy) = −2800% katastrofa. Cisza/bezczynność to NIE wada — to źródło alfy (omija zjazdy).
+- **Bear-mode (mean-reversion odbić):** 478-486 sygnałów RSI<30 w bessie → średnia NET −0,5…−1,9% po prowizji, 47% traf; głęboki RSI<20 ma ślad odbicia (57%, mediana +1,6%) ale n=47 i średnia ujemna przez ogon −30%. **Odrzucone — łapanie noży, nie buduję.**
+- **Szybkie liczne transakcje:** trzymanie 1d/2d/5d sygnału bull = −0,75/−0,9/−1,3% per trejd; więcej trejdów = więcej fee-drag. **Odrzucone — przeciwieństwo tego, co działa.**
+- **Sonnet w rutynie:** koszt AI dotychczas $239 = 114% konta; rutyna 24/7 ≈ $30/mies ≈ 15% konta/mies. Mechanika już daje +84% alfa za $0. **Odrzucone — LLM tylko jako rzadkie weto, nigdy rutyna (zgodne z playbook #69).**
+- **Responsywność zwrotu reżimu:** wejścia tuż po przebiciu SMA200 w górę, n=30, ~zero edge. Przyspieszanie wejść na zwrocie nie pomaga; selekcja już łapie właściwe trejdy. **Reżim nietknięty — to klejnot (DD 4,65% zamiast −40%).**
+- **Cień:** dzienny proxy (nie live 1h), 1 okno, 23 trejdy = skromna próba; live dowód wymaga ~50 czystych zamknięć po fixie. Nic nie zmieniono — wszystkie 3 kierunki szłyby przeciw udowodnionemu edge'owi.
+
 ### Tydzień 7 — 2026-11-22 (PRZEŁOM: migracja na Kraken + WEJŚCIE NA ŻYWO €120 — paper zakończony decyzją właściciela)
 **Największa zmiana całego dziennika: skończył się paper.** W tym tygodniu (1) pełna
 migracja Alpaca→Kraken (spot EUR, realne monety, bez dźwigni/futures), (2) czysty
