@@ -5,6 +5,7 @@ import { SterDrawer } from "./ui/Ster";
 import { extract } from "./ui/Console";
 import { setCurrencySymbol } from "./ui/kit";
 import { isSoundMuted, playTradeSound, setSoundMuted } from "./tradeSound";
+import GlassBg from "./ui/GlassBg";
 
 const REFRESH_MS = 15000;
 
@@ -145,6 +146,7 @@ export default function App() {
 
   return (
     <div className="gd cr">
+      <GlassBg />
       <div className="cr-root">
         {toasts.length > 0 && (
           <div className="gd-toasts" role="status" aria-live="polite">

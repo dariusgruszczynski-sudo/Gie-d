@@ -1,0 +1,75 @@
+/* =============================================================================
+   iOS LIQUID GLASS — faza 1 przebudowy portalu (2026-11-30).
+   Tylko WARSTWA WIZUALNA: żywe tło WebGL (GlassBg) + matowe szkło na istniejącej
+   powłoce `.cr-*`. ZERO zmian w logice, danych czy kontrolkach — nadpisuje tylko
+   tła/obramowania/promienie. Importowany OSTATNI, więc wygrywa kaskadę.
+   ============================================================================= */
+
+/* Stały canvas tła za całą aplikacją. */
+.glass-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+}
+
+/* Odsłoń żywe tło: baza body ciemna (fallback bez WebGL), powłoka przezroczysta. */
+body { background: #06060e; }
+.cr, .cr-root { background: transparent !important; }
+.cr-root::before { display: none !important; }   /* stary ambient glow — zastąpiony shaderem */
+
+/* Wzmocnione tokeny szkła (nazwy zgodne z cockpit.css). */
+.cr {
+  --glass: rgba(20, 22, 36, 0.52);
+  --glass-strong: rgba(28, 31, 50, 0.62);
+  --glass-edge: rgba(255, 255, 255, 0.14);
+  --glass-blur: saturate(180%) blur(26px);
+}
+
+/* Karty = matowe szkło, przez które przebija żywy gradient. */
+.cr .cr-panel {
+  background: var(--glass) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 38px rgba(6, 6, 20, 0.5);
+}
+
+/* Nagłówek + nawigacja: półprzezroczyste, BEZ backdrop-filter — autorzy celowo
+   dali solidny nagłówek dla płynności scrolla; tu tylko lekko odsłaniamy ruch. */
+.cr .cr-header { background: rgba(9, 11, 19, 0.86) !important; border-bottom: 0.5px solid var(--glass-edge); }
+
+/* Aktywna zakładka — gradient akcentu. */
+.cr .cr-tab.on {
+  background: linear-gradient(135deg, var(--cr-accent), var(--cr-accent-bright));
+  color: #fff;
+  box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--cr-accent) 60%, transparent);
+}
+
+/* FAB STER — gradient akcentu + głębszy cień (stan domyślny). */
+.cr .cr-fab:not(.paused):not(.halt) {
+  background: linear-gradient(140deg, var(--cr-accent), var(--cr-accent-bright));
+  color: #fff;
+  box-shadow: 0 12px 30px -6px color-mix(in srgb, var(--cr-accent) 60%, transparent);
+  border-radius: 16px;
+}
+
+/* Szuflada STER + przyciemnienie tła = szkło. */
+.cr-drawer {
+  background: var(--glass-strong) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(30px);
+  backdrop-filter: saturate(180%) blur(30px);
+  border-left: 1px solid var(--glass-edge);
+}
+.cr-scrim { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+
+/* Toasty = szkło. */
+.cr .gd-toast {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-radius: 16px;
+}
