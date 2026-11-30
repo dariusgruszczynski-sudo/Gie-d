@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { api, Decision, isReadOnly, PortfolioResponse, StatusResponse, withShare } from "./api/client";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { api, Decision, isReadOnly, PortfolioResponse, StatusResponse, Trade, withShare } from "./api/client";
 import { Brain, Coins, Cockpit, CrView, Flow, StatusBar, Verdict } from "./ui/ControlRoom";
 import { SterDrawer } from "./ui/Ster";
 import { extract } from "./ui/Console";
 import { setCurrencySymbol } from "./ui/kit";
 import { isSoundMuted, playTradeSound, setSoundMuted } from "./tradeSound";
 import GlassBg from "./ui/GlassBg";
+import { StatsView } from "./ui/StatsView";
 
 const REFRESH_MS = 15000;
 
@@ -13,12 +14,13 @@ const REFRESH_MS = 15000;
    KONTROLA (STER zewsząd) · WIDOCZNOŚĆ (stały status bar) · TRANSPARENTNOŚĆ
    (pozycja = teza/stop/cel, decyzja = powód, werdykt = uczciwa ocena vs BTC). */
 
-const NAV: Array<{ key: CrView; label: string }> = [
-  { key: "kokpit", label: "Kokpit" },
-  { key: "flow", label: "Pozycje & decyzje" },
-  { key: "verdict", label: "Werdykt" },
-  { key: "coins", label: "Monety" },
-  { key: "brain", label: "Mózg" },
+const NAV: Array<{ key: CrView; label: string; icon: ReactNode }> = [
+  { key: "kokpit", label: "Kokpit", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 11l9-8 9 8" /><path d="M5 10v10h14V10" /></svg> },
+  { key: "flow", label: "Pozycje", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18" /></svg> },
+  { key: "stat", label: "Staty", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg> },
+  { key: "verdict", label: "Werdykt", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a6 6 0 0 0-4 10.5V17h8v-3.5A6 6 0 0 0 12 3z" /><path d="M9 21h6" /></svg> },
+  { key: "coins", label: "Monety", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="8" cy="8" r="5" /><path d="M14.5 5.5a5 5 0 1 1 0 13" /></svg> },
+  { key: "brain", label: "Mózg", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4" /></svg> },
 ];
 
 export default function App() {
@@ -26,6 +28,8 @@ export default function App() {
   const [portfolio, setPortfolio] = useState<PortfolioResponse | null>(null);
   const [extendedPortfolio, setExtendedPortfolio] = useState<PortfolioResponse | null>(null);
   const [decisions, setDecisions] = useState<Decision[]>([]);
+  const [trades, setTrades] = useState<Trade[]>([]);
+  const [light, setLight] = useState<boolean>(() => { try { return localStorage.getItem("gd-theme") === "light"; } catch { return false; } });
   const [error, setError] = useState<string | null>(null);
   const [reconnecting, setReconnecting] = useState(false);
   const [muted, setMuted] = useState<boolean>(isSoundMuted);
@@ -53,7 +57,7 @@ export default function App() {
 
       const primary = s.crypto_enabled ? "crypto" : "alpaca";
       const [p, t, d] = await Promise.all([api.portfolio(primary), api.trades(primary), api.decisions(s.crypto_enabled ? "crypto" : undefined)]);
-      setPortfolio(p); setDecisions(d);
+      setPortfolio(p); setDecisions(d); setTrades(t);
       failCount.current = 0;
 
       if (s.extended_enabled) {
@@ -129,6 +133,12 @@ export default function App() {
     return () => { es.close(); if (pending) clearTimeout(pending); };
   }, [refresh]);
 
+  useEffect(() => {
+    try { localStorage.setItem("gd-theme", light ? "light" : "dark"); } catch { /* ignore */ }
+    document.documentElement.dataset.theme = light ? "light" : "dark";
+    window.dispatchEvent(new CustomEvent("gd-theme"));
+  }, [light]);
+
   const changeView = useCallback((v: CrView) => {
     setView(v);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -148,6 +158,10 @@ export default function App() {
     <div className="gd cr">
       <GlassBg />
       <div className="cr-root">
+        <div className="ios-topctl">
+          <button className="ios-cbtn" onClick={toggleMuted} title={muted ? "Dźwięk wyłączony" : "Dźwięk włączony"}>{muted ? "🔇" : "🔊"}</button>
+          <button className="ios-cbtn" onClick={() => setLight((v) => !v)} aria-label="Przełącz motyw">{light ? "☀" : "☾"}</button>
+        </div>
         {toasts.length > 0 && (
           <div className="gd-toasts" role="status" aria-live="polite">
             {toasts.map((t) => (
@@ -165,15 +179,14 @@ export default function App() {
           <>
             <header className="cr-header">
               <StatusBar status={status} lastCycleIso={lastCycleIso} onChanged={refresh} />
-              <nav className="cr-nav">
+              <nav className="cr-nav ios-tabbar">
                 {NAV.map((n) => (
                   <button key={n.key} className={`cr-tab ${view === n.key ? "on" : ""}`} onClick={() => changeView(n.key)}>
-                    {n.label}
+                    <span className="ios-ic">{n.icon}</span>
+                    <span className="ios-lb">{n.label}</span>
                     {n.key === "flow" && posCount > 0 && <span className="badge up">{posCount}</span>}
                   </button>
                 ))}
-                <span style={{ flex: 1 }} />
-                <button className="cr-tab" onClick={toggleMuted} title={muted ? "Dźwięk wyłączony" : "Dźwięk włączony"}>{muted ? "🔇" : "🔊"}</button>
               </nav>
             </header>
 
@@ -189,6 +202,8 @@ export default function App() {
                 <Verdict status={status} portfolio={portfolio} />
               ) : view === "coins" ? (
                 <Coins />
+              ) : view === "stat" ? (
+                <StatsView status={status} trades={trades} />
               ) : (
                 <Brain status={status} decisions={decisions} />
               )}

@@ -73,3 +73,77 @@ body { background: #06060e; }
   backdrop-filter: var(--glass-blur);
   border-radius: 16px;
 }
+
+/* =============================================================================
+   FAZA 2 — dolny tab-bar iOS, ekran Statystyki, kontrolki, login, tryb jasny.
+   ============================================================================= */
+
+/* ---- Dolny tab-bar ---- */
+.cr .cr-nav.ios-tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+  display: flex; gap: 0; overflow: visible;
+  padding: 7px max(6px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-right));
+  background: rgba(9, 11, 19, 0.8);
+  -webkit-backdrop-filter: saturate(180%) blur(26px); backdrop-filter: saturate(180%) blur(26px);
+  border-top: 0.5px solid var(--glass-edge);
+}
+.cr .cr-nav.ios-tabbar .cr-tab {
+  flex: 1; flex-direction: column; align-items: center; gap: 2px; padding: 3px 0;
+  background: none; border: none; border-radius: 10px; position: relative;
+  color: var(--cr-dim-2); font-size: 0.58rem; font-weight: 700;
+}
+.cr .cr-nav.ios-tabbar .cr-tab.on { background: none !important; color: var(--cr-accent); box-shadow: none !important; }
+.cr .cr-nav.ios-tabbar .ios-ic svg { width: 24px; height: 24px; display: block; }
+.cr .cr-nav.ios-tabbar .ios-lb { letter-spacing: 0.2px; }
+.cr .cr-nav.ios-tabbar .badge.up { position: absolute; top: -1px; right: calc(50% - 22px); }
+
+/* FAB ponad tab-barem (żeby się nie nakładały) */
+.cr .cr-fab { bottom: calc(78px + env(safe-area-inset-bottom)) !important; }
+
+/* ---- Pływające kontrolki: dźwięk + motyw ---- */
+.ios-topctl {
+  position: fixed; left: calc(12px + env(safe-area-inset-left)); bottom: calc(88px + env(safe-area-inset-bottom));
+  top: auto; right: auto; z-index: 58; display: flex; flex-direction: column; gap: 8px;
+}
+.ios-cbtn {
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--glass-edge);
+  background: var(--glass-strong); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  color: var(--cr-txt); font-size: 14px; cursor: pointer; display: grid; place-items: center; line-height: 1;
+}
+
+/* ---- Segment (Statystyki) ---- */
+.ios-seg { display: flex; background: var(--cr-panel-2); border-radius: 11px; padding: 3px; margin: 6px 0 14px; }
+.ios-seg button { flex: 1; border: none; background: none; color: var(--cr-txt); padding: 8px; border-radius: 9px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+.ios-seg button[aria-selected="true"] { background: linear-gradient(135deg, var(--cr-accent), var(--cr-accent-bright)); color: #fff; }
+
+/* ---- Login (poza .cr) ---- */
+.login-card {
+  background: rgba(20, 22, 36, 0.6) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(26px); backdrop-filter: saturate(180%) blur(26px);
+  border: 1px solid rgba(255, 255, 255, 0.14) !important; border-radius: 24px !important;
+}
+.login-form input { border-radius: 13px !important; }
+.btn-primary.login-submit { background: linear-gradient(135deg, #6a7bff, #9b8cff) !important; border-radius: 13px !important; border: none !important; }
+
+/* =============================================================================
+   TRYB JASNY — przestrojenie tokenów (design jest tokenowy, więc większość
+   widżetów adaptuje się automatycznie).
+   ============================================================================= */
+:root[data-theme="light"] body { background: #e9ecf3; }
+:root[data-theme="light"] .cr {
+  --cr-bg: #eef1f8; --cr-bg-2: #e7ebf5; --cr-panel: #ffffff; --cr-panel-2: #eef1f8;
+  --cr-line: rgba(60, 70, 120, 0.12); --cr-line-2: rgba(60, 70, 120, 0.2);
+  --cr-txt: #0f1222; --cr-dim: #4a5270; --cr-dim-2: #8089a6;
+  --cr-up: #1aa06a; --cr-down: #e23850; --cr-warn: #c67c12;
+  --cr-accent: #5a6cff; --cr-accent-bright: #7b86ff;
+  --txt: #0f1222; --dim: #4a5270; --dim-2: #8089a6;
+  --mint: #1aa06a; --mint-soft: #4cc392; --rose: #e23850; --rose-soft: #ef7384;
+  --gold: #c67c12; --amber: #c67c12; --iris: #5a6cff; --iris-soft: #7b86ff;
+  --ink: #0f1222; --ink-2: #ffffff; --panel: #ffffff; --panel-2: #eef1f8;
+  --line: rgba(60, 70, 120, 0.12); --line-strong: rgba(60, 70, 120, 0.2);
+  --glass: rgba(255, 255, 255, 0.52); --glass-strong: rgba(255, 255, 255, 0.66); --glass-edge: rgba(255, 255, 255, 0.75);
+  color-scheme: light;
+}
+:root[data-theme="light"] .cr .cr-header { background: rgba(240, 242, 250, 0.82) !important; }
+:root[data-theme="light"] .cr .cr-nav.ios-tabbar { background: rgba(240, 242, 250, 0.82); }
+:root[data-theme="light"] .cr .cr-panel { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 12px 30px rgba(60, 70, 120, 0.12); }

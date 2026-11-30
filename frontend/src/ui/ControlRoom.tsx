@@ -16,7 +16,7 @@ import { DecRow, extract, Leg, PositionCard } from "./Console";
    - Brain: pamięć bota (playbook/lekcje) + puls rynku, który bot widzi.
    ============================================================================= */
 
-export type CrView = "kokpit" | "flow" | "verdict" | "coins" | "brain";
+export type CrView = "kokpit" | "flow" | "verdict" | "coins" | "brain" | "stat";
 type PrimaryVenue = "alpaca" | "crypto";
 
 function primaryVenueOf(status: StatusResponse): PrimaryVenue {

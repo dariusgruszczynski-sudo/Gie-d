@@ -71,13 +71,12 @@ export default function GlassBg() {
       c2: g.getUniformLocation(prog, "u_c2"),
       c3: g.getUniformLocation(prog, "u_c3"),
     };
-    // Paleta pod motyw Kraken cockpit: atramentowa baza + fiolet / cyan / magenta.
-    const cols: number[][] = [
-      [0.035, 0.035, 0.071],
-      [0.227, 0.169, 1.0],
-      [0.0, 0.824, 1.0],
-      [1.0, 0.176, 0.545],
-    ];
+    // Paleta pod motyw: ciemny = atramentowa baza + neon; jasny = biel + pastele.
+    const pal = (): number[][] =>
+      document.documentElement.dataset.theme === "light"
+        ? [[0.9, 0.92, 0.98], [0.4, 0.52, 1.0], [0.22, 0.78, 1.0], [1.0, 0.55, 0.78]]
+        : [[0.035, 0.035, 0.071], [0.227, 0.169, 1.0], [0.0, 0.824, 1.0], [1.0, 0.176, 0.545]];
+    let cols = pal();
     const DPR = Math.min(1.75, window.devicePixelRatio || 1);
     const mouse = [0.5, 0.5];
     const t0 = Date.now();
@@ -114,15 +113,21 @@ export default function GlassBg() {
       if (document.hidden) cancelAnimationFrame(raf);
       else if (!reduce) frame();
     };
+    const onTheme = () => {
+      cols = pal();
+      if (reduce) frame(); // bez pętli — przerysuj raz po zmianie motywu
+    };
     window.addEventListener("resize", onResize);
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("gd-theme", onTheme);
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("gd-theme", onTheme);
       g.getExtension("WEBGL_lose_context")?.loseContext();
     };
   }, []);
