@@ -1,6 +1,6 @@
-# Audyt GielDarek — 2026-11-30T17:54:18Z
+# Audyt GielDarek — 2026-12-01T03:45:37Z
 
-**Wdrożenie:** kod 2217b40 (zbud. 2026-11-29T21:29Z) · duże zakłady (conviction): true · sufit ryzyka 6.0%
+**Wdrożenie:** kod dd37b24 (zbud. 2026-11-30T22:56Z) · duże zakłady (conviction): true · sufit ryzyka 6.0%
 
 **Od zmiany strategii (tylko akcje):** 0 zamknięć · trafność —% · zrealizowany $0.0
 **7 dni:** 0 zamknięć · —% · $0.0   |   **30 dni:** 0 · —% · $0.0
@@ -26,10 +26,11 @@
 - ostatnie 120 decyzji · wykonanych: 15 · odrzuconych: 105
 
 **Najczęstsze powody odrzucenia (top):**
-- 102× — Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
-- 3× — brak powodu
+- 101× — Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
+- 4× — brak powodu
 
 **Ostatnie 20 decyzji:**
+- 2026-11-30T21:17:57.211908 — HOLD conf=0.0 trig=manual ⛔ ?
 - 2026-11-29T21:13:12.465184 — HOLD conf=0.65 trig=manual ⛔ ?
 - 2026-11-27T21:40:53.757675 — HOLD conf=0.6 trig=manual ⛔ ?
 - 2026-11-27T21:29:30.481671 — HOLD conf=0.6 trig=manual ⛔ ?
@@ -49,4 +50,3 @@
 - 2026-11-26T20:24:50.115091 RENDER/EUR BUY conf=0.6 trig=news_event ⛔ Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
 - 2026-11-26T20:09:59.132897 RENDER/EUR BUY conf=0.6 trig=news_event ⛔ Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
 - 2026-11-26T20:09:59.110601 HBAR/EUR BUY conf=0.6 trig=news_event ⛔ Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
-- 2026-11-26T19:54:49.439536 JUP/EUR BUY conf=0.6 trig=news_event ⛔ Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
