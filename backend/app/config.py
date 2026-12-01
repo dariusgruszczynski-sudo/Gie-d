@@ -232,7 +232,7 @@ class Settings(BaseSettings):
     crypto_min_hold_minutes: int = 60                 # krótsze trzymanie niż akcje (24/7)
     # 40 -> 20: twardy sufit udziału JEDNEJ pary (anty-koncentracja + z dala od
     # limitu $200k/zlecenie nawet przy piramidowaniu).
-    crypto_max_position_pct: float = 30.0            # 2026-11-24 (go-live Kraken €120): 10->30. Stare 10% kalibrowane pod konto $600k; na €120 = €12 sufit/parę, poniżej progu wykonalności — bot nie mógł otworzyć sensownej pozycji. 30% na €120 = €36 (wykonalne), a blowout-guard trzyma CAP EKSPOZYCJI (max_total_exposure) + dzienny limit wejść. UWAGA: skalibrowane pod MAŁE konto — przy znaczącym wzroście konta wrócić do ~10% (lekcja blowoutu HYPE: na dużym koncie jedna para ≤10%).
+    crypto_max_position_pct: float = 50.0            # 2026-12-01: 30->50 (grubszy sizing na zgodę właściciela; backtest 18 par/2lata: +43%->+56% zwrotu, DD 4.7->5.5%, Calmar 4.3->4.6, trafność bez zmian — strategia tak selektywna, że nie przekoncentrowuje). Do 75% dopiero po potwierdzeniu edge'u na żywo. 2026-11-24 (go-live Kraken €120): 10->30. Stare 10% kalibrowane pod konto $600k; na €120 = €12 sufit/parę, poniżej progu wykonalności — bot nie mógł otworzyć sensownej pozycji. 30% na €120 = €36 (wykonalne), a blowout-guard trzyma CAP EKSPOZYCJI (max_total_exposure) + dzienny limit wejść. UWAGA: skalibrowane pod MAŁE konto — przy znaczącym wzroście konta wrócić do ~10% (lekcja blowoutu HYPE: na dużym koncie jedna para ≤10%).
     # ANTY-BLOWOUT NA NIEPŁYNNE (2026-10-27, wyraźna zgoda właściciela): pojedyncze
     # zlecenie nie może przekroczyć N× średniego dziennego obrotu $ monety (ze
     # skanera). Geneza: HYPE (~$2k/d obrotu) dostał $232k w 3 zleceniach = ~100×
@@ -305,7 +305,7 @@ class Settings(BaseSettings):
     # Cel pojedynczego auto-deploy. 2026-11-24 (go-live €120): 15->25. Na €120 cel 25%
     # = €30/pozycja -> ~3-4 WYKONALNE pozycje zamiast dust < min. zlecenia Krakena.
     # Twardy sufit (max_position_pct) i cap ekspozycji i tak wiążą.
-    crypto_auto_deploy_max_position_pct: float = 25.0
+    crypto_auto_deploy_max_position_pct: float = 45.0  # 2026-12-01: 25->45 (grubszy sizing, backtest-poparte)
     # 2026-11-24: 2.0->1.5. tp_arm = stop × ratio uzbraja TRAILING; niższe = trailing
     # rusza WCZEŚNIEJ (na +1.5R zamiast +2R), więc zwycięzca mniej oddaje przed wyjściem
     # (skarga „sprzedaje za późno / oddaje zysk"). Partial/breakeven osobno niżej.
@@ -506,7 +506,7 @@ class Settings(BaseSettings):
     #    zainwestowane >= cap% konta (krypto jest silnie skorelowane -> 5 altów to
     #    jeden zakład; to chroni przed "wszystko czerwone naraz").
     max_total_exposure_pct: float = 0.0
-    crypto_max_total_exposure_pct: float = 85.0  # 2026-11-24 (go-live €120): 50→85. Stare 50% zostawiało €60 z €120 BEZCZYNNIE w gotówce — na małym koncie marnotrawstwo. 85% = €102 w grze, 15% bufor na prowizje/poślizg/min-zlecenie. (Na dużym koncie skorelowanych altów rozważyć powrót niżej — lekcja „all-in w korelację".)
+    crypto_max_total_exposure_pct: float = 95.0  # 2026-12-01: 85->95 (grubszy sizing, backtest GRUBO). 2026-11-24 (go-live €120): 50→85. Stare 50% zostawiało €60 z €120 BEZCZYNNIE w gotówce — na małym koncie marnotrawstwo. 85% = €102 w grze, 15% bufor na prowizje/poślizg/min-zlecenie. (Na dużym koncie skorelowanych altów rozważyć powrót niżej — lekcja „all-in w korelację".)
     # #5 Circuit-breaker na serię strat: po N stratnych zamknięciach z rzędu
     #    (venue, licznik z historii) pauza NOWYCH wejść do rolki doby UTC.
     loss_streak_pause: int = 0

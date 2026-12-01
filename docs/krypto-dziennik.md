@@ -37,6 +37,8 @@ czy realne $1k — te same %).
 
 > Dopisywany co tydzień przez nadzór. Najnowszy na górze.
 
+**Dostrojenie 01.12 (zgoda właściciela „od razu grubiej"):** sizing krypto **30→50% max pozycja** (auto-deploy 25→45, ekspozycja 85→95). Dowód — backtest 18 par/2 lata: **+43→+56% zwrotu, DD 4,7→5,5%, Calmar 4,3→4,6**, trafność bez zmian (strategia tak selektywna, że nie przekoncentrowuje; te same 23 trejdy). Zatrzymane na 50%, NIE 75% (sweet spot Calmara 4,75), bo edge nieudowodniony na żywo + koncentracja na €209 (1 para przy 75% = −7% konta na jednym trejdzie). Do 75% dopiero po ~50 zamknięciach bijących BTC. **Dźwignia: odrzucona** (test „luz bramek" dał −55%/DD 67%; dźwignia dokłada likwidację, która przebija podłogę €172 — podłoga to blokada wejść, nie stop likwidacyjny). **Push:** dodano kontrolkę w STER (hook istniał, brakowało przycisku); wymaga kluczy VAPID na serwerze — w toku auto-generacja, żeby działał bez komend.
+
 ### Tydzień 8 — 2026-11-29 (STARY build się wypłukał; NOWY build = cisza, bo rynek leci w dół — poprawnie)
 **Główny wniosek: strata to STARE zachowanie, a obecna bezczynność jest UZASADNIONA tapem, nie bugiem.**
 - **Stan konta:** equity **€209,32** (w tym niezarejestrowana wpłata €100 — `deposits_usd_lifetime=0`, ale peak zahealował do €209, podłoga dynamiczna ~€171 działa). Wszystko w gotówce, **0 otwartych pozycji**. Silnik żywy, nie-halt, rekoncyliacja OK, build `2036d22`.

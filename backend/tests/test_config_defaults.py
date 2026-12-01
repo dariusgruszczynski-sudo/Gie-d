@@ -102,9 +102,9 @@ def test_kraken_small_account_limits_2026_11_24():
     from app.config import Settings
     s = Settings(anthropic_api_key="x", alpaca_api_key="x", alpaca_api_secret="x")
     # Sizing pod małe konto (€120):
-    assert s.crypto_max_position_pct == 30.0                 # €36 sufit/parę (było €12 — za mało)
-    assert s.crypto_auto_deploy_max_position_pct == 25.0     # cel €30/pozycja -> ~3-4 wykonalne
-    assert s.crypto_max_total_exposure_pct == 85.0           # €102 w grze, 15% bufor (było €60 bezczynne)
+    assert s.crypto_max_position_pct == 50.0                 # 2026-12-01: 30->50 grubszy sizing (backtest +43->+56%)
+    assert s.crypto_auto_deploy_max_position_pct == 45.0     # 2026-12-01: 25->45
+    assert s.crypto_max_total_exposure_pct == 95.0           # 2026-12-01: 85->95
     assert s.auto_deploy_min_cash_usd == 10.0                # deployuj póki mieści się realne zlecenie
     # Wyjścia zacieśnione (skarga „sprzedaje za późno / oddaje zysk"):
     assert s.crypto_reward_risk_ratio == 1.5                 # trailing uzbraja na +1.5R (było +2R)

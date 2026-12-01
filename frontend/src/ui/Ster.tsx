@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api, DryRunResponse, StatusResponse } from "../api/client";
 import { money0 } from "./kit";
+import { usePushNotifications } from "../hooks/usePushNotifications";
 
 /* STER — szuflada sterowania dostępna z każdego ekranu (zasada KONTROLA).
    Trzyma tylko sterowanie: kto rządzi, pauza/wznów, „przemyśl teraz", awaryjny
@@ -259,6 +260,40 @@ function ReconcileSection({ status, onChanged }: { status: StatusResponse; onCha
   );
 }
 
+function PushSection({ status, onChanged }: { status: StatusResponse; onChanged: () => void }) {
+  const push = usePushNotifications();
+  const a = useAction();
+  const mode = status.push_mode ?? "off";
+  const label: Record<string, string> = {
+    unsupported: "Przeglądarka nie wspiera powiadomień",
+    "server-off": "Serwer nie ma kluczy push (VAPID) — skontaktuj się z adminem",
+    denied: "Zablokowane w ustawieniach telefonu — odblokuj powiadomienia dla tej strony",
+    off: "Gotowe — włącz na tym telefonie",
+    on: "Włączone na tym telefonie ✓",
+  };
+  const blocked = push.state === "unsupported" || push.state === "server-off" || push.state === "denied";
+  return (
+    <div className="cr-sec">
+      <h4>🔔 Powiadomienia push</h4>
+      <p className="hint">Dostaniesz sygnał na telefon przy każdym wejściu/wyjściu bota — przydatne, bo wejścia są rzadkie. <b>Na iPhonie:</b> najpierw DODAJ apkę do ekranu początkowego (Udostępnij → „Do ekranu początkowego") i otwórz ją stamtąd — inaczej iOS nie dopuści powiadomień (wymóg iOS 16.4+).</p>
+      <p className="hint">Stan: <b>{label[push.state] ?? push.state}</b>{push.state === "on" && mode !== "off" ? ` · tryb: ${mode}` : ""}</p>
+      {push.state === "on" ? (
+        <div className="cr-btnrow">
+          <button className="cr-btn" disabled={push.busy} onClick={() => push.test()}>✉ Wyślij testowy</button>
+          <button className="cr-btn warn" disabled={push.busy || a.busy === "pm"} onClick={async () => { await push.disable(); await a.run("pm", () => api.setPushMode("off").then(onChanged), "Wyłączono"); }}>Wyłącz</button>
+        </div>
+      ) : (
+        <button className="cr-btn primary block" disabled={push.busy || blocked}
+          onClick={async () => { await push.enable(); await a.run("pm", () => api.setPushMode("all").then(onChanged), "Włączono — dostaniesz push przy transakcji"); }}>
+          {push.busy ? "Włączam…" : "🔔 Włącz powiadomienia na tym telefonie"}
+        </button>
+      )}
+      {push.message && <div className="cr-msg">{push.message}</div>}
+      {a.msg && <div className={`cr-msg ${a.msg.ok ? "ok" : "err"}`}>{a.msg.t}</div>}
+    </div>
+  );
+}
+
 export function SterDrawer({ status, onChanged, onClose }: { status: StatusResponse; onChanged: () => void; onClose: () => void }) {
   const paused = status.crypto_enabled ? !!status.crypto_paused : status.is_paused;
   const halted = !!status.is_halted;
@@ -301,6 +336,7 @@ export function SterDrawer({ status, onChanged, onClose }: { status: StatusRespo
             teraz steruje <b style={{ color: dotCol }}>{halted ? "BEZPIECZNIK (HALT)" : paused ? "TY (wstrzymany)" : "BOT"}</b>
           </div>
           <EngineSection status={status} onChanged={onChanged} />
+          <PushSection status={status} onChanged={onChanged} />
           <ReconcileSection status={status} onChanged={onChanged} />
           <ConnectKrakenSection onChanged={onChanged} />
           <PanicSection onChanged={onChanged} />
