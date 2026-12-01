@@ -42,6 +42,20 @@ async def lifespan(app: FastAPI):
             _cred_db.close()
     except Exception:  # pragma: no cover - brak override nie może blokować startu
         pass
+    # PUSH (Web Push): zapewnij klucze VAPID bez ręcznego .env — wygeneruj raz i
+    # trzymaj w bazie, wstrzyknij do ustawień. Dzięki temu „Włącz powiadomienia" w
+    # STER działa od razu po wdrożeniu (env, jeśli ustawione, ma pierwszeństwo).
+    try:
+        from app.db import SessionLocal
+        from app.services import push_notifier
+
+        _vapid_db = SessionLocal()
+        try:
+            push_notifier.ensure_vapid_keys(_vapid_db, get_settings())
+        finally:
+            _vapid_db.close()
+    except Exception:  # pragma: no cover - push nie może blokować startu
+        pass
     # KRAKEN: jednorazowy czysty start przy migracji z Alpaca (kasuje trupy z ery
     # Alpaca, zdejmuje fałszywy HALT -100%, epoka=teraz, krypto zostaje aktywne).
     # Idempotentny (znacznik kraken_slate_reset_at), więc bezpieczny na każdy restart.

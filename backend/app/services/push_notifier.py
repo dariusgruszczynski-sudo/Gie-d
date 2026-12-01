@@ -40,6 +40,53 @@ def push_configured(settings: Settings) -> bool:
     )
 
 
+def _gen_vapid_keypair() -> tuple[str, str]:
+    """Generuje parę kluczy VAPID (P-256) w base64url — ten sam format co
+    scripts/gen_vapid.py (pywebpush + applicationServerKey przeglądarki)."""
+    import base64
+
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+
+    def _b64(raw: bytes) -> str:
+        return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
+
+    pk = ec.generate_private_key(ec.SECP256R1())
+    pub = pk.public_key().public_bytes(
+        serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint
+    )
+    priv = pk.private_numbers().private_value.to_bytes(32, "big")
+    return _b64(pub), _b64(priv)
+
+
+def ensure_vapid_keys(db: Session, settings: Settings) -> None:
+    """Zapewnia klucze VAPID BEZ ręcznej konfiguracji .env: jeśli env ich nie ma,
+    bierze je z bazy (system_state) albo generuje RAZ i tam zapisuje, po czym
+    wstrzykuje do singletona ustawień. Dzięki temu push działa od razu po wdrożeniu,
+    a klucz przeżywa restarty (ta sama baza) — więc subskrypcje nie wygasają. .env
+    (jeśli ustawione) ma pierwszeństwo. Best-effort: błąd nie blokuje startu."""
+    if settings.vapid_public_key and settings.vapid_private_key:
+        return
+    if not _HAVE_PYWEBPUSH:
+        return
+    try:
+        from app.services import risk_manager
+
+        st = risk_manager.get_state(db)
+        pub = (getattr(st, "vapid_public_key", "") or "").strip()
+        priv = (getattr(st, "vapid_private_key", "") or "").strip()
+        if not (pub and priv):
+            pub, priv = _gen_vapid_keypair()
+            st.vapid_public_key = pub
+            st.vapid_private_key = priv
+            db.commit()
+            logger.info("VAPID: wygenerowano i zapisano klucze push w bazie (auto).")
+        settings.vapid_public_key = pub
+        settings.vapid_private_key = priv
+    except Exception:  # pragma: no cover - brak kluczy nie może blokować startu
+        logger.warning("VAPID: nie udało się zapewnić kluczy push", exc_info=True)
+
+
 def _venue_label(venue: str) -> str:
     return "Poza sesją" if venue == "extended" else "Akcje US"
 

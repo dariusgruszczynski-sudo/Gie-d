@@ -282,6 +282,10 @@ class SystemState(Base):
     # context -- durable memory that outlives the 15-trade recent window.
     lessons_json: Mapped[str] = mapped_column(Text, default="[]")
     last_self_review_date: Mapped[str] = mapped_column(String(10), default="")
+    # Klucze VAPID (Web Push) wygenerowane RAZ i trzymane w bazie, żeby push działał
+    # bez ręcznego wklejania do .env i przeżywał restarty. .env ma pierwszeństwo.
+    vapid_public_key: Mapped[str] = mapped_column(Text, default="")
+    vapid_private_key: Mapped[str] = mapped_column(Text, default="")
     # HMAC key for signing login session cookies -- generated once on first
     # boot and persisted so restarting the app doesn't log everyone out.
     session_secret: Mapped[str] = mapped_column(String(64), default="")
