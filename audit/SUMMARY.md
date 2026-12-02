@@ -1,4 +1,4 @@
-# Audyt GielDarek — 2026-12-02T00:47:27Z
+# Audyt GielDarek — 2026-12-02T11:43:51Z
 
 **Wdrożenie:** kod a960785 (zbud. 2026-12-01T22:04Z) · duże zakłady (conviction): true · sufit ryzyka 6.0%
 
