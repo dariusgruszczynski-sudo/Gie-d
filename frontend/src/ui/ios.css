@@ -171,3 +171,41 @@ body { background: #06060e; }
 .cr .ios-symrow .track { flex: 1; height: 8px; border-radius: 5px; background: var(--cr-panel-2); overflow: hidden; min-width: 0; }
 .cr .ios-symrow .track .fill { height: 100%; border-radius: 5px; }
 .cr .ios-symrow .val { width: 70px; text-align: right; font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* =============================================================================
+   FAZA 3 — SPÓJNOŚĆ: jeden język kart (liquid glass) dla CAŁEGO cockpitu.
+   Dotąd tylko .cr-panel było szkłem, a ~15 innych klas kart zostało na starym
+   nieprzezroczystym tle z różnymi promieniami — stąd „niespójne/niedorobione".
+   Tu ujednolicamy materiał, promień, obramowanie i cień. (Tylko wygląd.)
+   ============================================================================= */
+
+/* Duże karty — szkło, promień 18 */
+.cr .cr-panel, .cr .cr-hero, .cr .cr-plstrip, .cr .cr-strat, .cr .cr-doing,
+.cr .cr-vshort, .cr .cr-verdict, .cr .cr-vs, .cr .cr-band, .cr .cr-live-banner,
+.cr .gd-pcard, .cr .gd-dec {
+  background: var(--glass) !important;
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge) !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 32px rgba(6, 6, 20, 0.42) !important;
+}
+
+/* Małe kafle — ten sam materiał, promień 14 */
+.cr .cr-metric, .cr .cr-mini, .cr .cr-pulse {
+  background: var(--glass) !important;
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 18px rgba(6, 6, 20, 0.3) !important;
+}
+
+/* Karty akcentowane — szklana baza + kolorowa ramka ZNACZENIOWA (spójnie) */
+.cr .cr-live-banner { border-color: color-mix(in srgb, var(--cr-down) 55%, var(--glass-edge)) !important; background: color-mix(in srgb, var(--cr-down) 12%, var(--glass)) !important; }
+.cr .cr-verdict.go { border-color: color-mix(in srgb, var(--cr-up) 50%, var(--glass-edge)) !important; background: color-mix(in srgb, var(--cr-up) 10%, var(--glass)) !important; }
+.cr .cr-verdict.no { border-color: color-mix(in srgb, var(--cr-down) 50%, var(--glass-edge)) !important; background: color-mix(in srgb, var(--cr-down) 10%, var(--glass)) !important; }
+.cr .cr-verdict.wait { border-color: color-mix(in srgb, var(--cr-warn) 45%, var(--glass-edge)) !important; background: color-mix(in srgb, var(--cr-warn) 9%, var(--glass)) !important; }
+.cr .cr-doing { border-left: 3px solid var(--cr-accent) !important; }
+
+/* Spójny odstęp między kartami (kilka klas miało własne margin-bottom) */
+.cr .cr-panel, .cr .cr-hero, .cr .cr-plstrip, .cr .cr-strat, .cr .cr-doing,
+.cr .cr-vshort, .cr .cr-verdict, .cr .cr-vs, .cr .cr-live-banner { margin-bottom: 12px !important; }
