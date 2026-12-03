@@ -5,7 +5,6 @@ import { SterDrawer } from "./ui/Ster";
 import { extract } from "./ui/Console";
 import { setCurrencySymbol } from "./ui/kit";
 import { isSoundMuted, playTradeSound, setSoundMuted } from "./tradeSound";
-import GlassBg from "./ui/GlassBg";
 import { StatsView } from "./ui/StatsView";
 
 const REFRESH_MS = 15000;
@@ -156,7 +155,6 @@ export default function App() {
 
   return (
     <div className="gd cr">
-      <GlassBg />
       <div className="cr-root">
         <div className="ios-topctl">
           <button className="ios-cbtn" onClick={toggleMuted} title={muted ? "Dźwięk wyłączony" : "Dźwięk włączony"}>{muted ? "🔇" : "🔊"}</button>

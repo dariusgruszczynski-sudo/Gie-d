@@ -1,154 +1,106 @@
 /* =============================================================================
-   iOS LIQUID GLASS — faza 1 przebudowy portalu (2026-11-30).
-   Tylko WARSTWA WIZUALNA: żywe tło WebGL (GlassBg) + matowe szkło na istniejącej
-   powłoce `.cr-*`. ZERO zmian w logice, danych czy kontrolkach — nadpisuje tylko
-   tła/obramowania/promienie. Importowany OSTATNI, więc wygrywa kaskadę.
+   GielDarek — spójny, SPOKOJNY motyw (wzorowany na „GielDarek Redesign", który
+   właściciel lubi): solid ciemne tło, JEDEN styl karty, stonowana typografia,
+   jeden akcent. BEZ ruchomego tła WebGL i bez szkła (to się gryzło: raz czarne,
+   raz różowe). Tylko warstwa wizualna — zero zmian w logice/kontrolkach.
    ============================================================================= */
 
-/* Stały canvas tła za całą aplikacją. */
-.glass-bg {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -1;
-  display: block;
-  pointer-events: none;
-}
+/* --- wyłącz stare „efekty", które się gryzły --- */
+.glass-bg { display: none !important; }
+.grain { display: none !important; }
+.cr-root::before { display: none !important; }
 
-/* Odsłoń żywe tło: baza body ciemna (fallback bez WebGL), powłoka przezroczysta. */
-body { background: #06060e; }
-.cr, .cr-root { background: transparent !important; }
-.cr-root::before { display: none !important; }   /* stary ambient glow — zastąpiony shaderem */
+/* --- Tło: spokojne, jednolite --- */
+body { background: #0a0b0f; }
+.cr, .cr-root { background: #0a0b0f !important; }
 
-/* Wzmocnione tokeny szkła (nazwy zgodne z cockpit.css). */
+/* --- Paleta (ciemny grafit + fiolet akcent GielDarka), neutrale z referencji --- */
 .cr {
-  --glass: rgba(20, 22, 36, 0.52);
-  --glass-strong: rgba(28, 31, 50, 0.62);
-  --glass-edge: rgba(255, 255, 255, 0.14);
-  --glass-blur: saturate(180%) blur(26px);
+  --cr-bg: #0a0b0f; --cr-bg-2: #0f1016;
+  --cr-panel: #14161e; --cr-panel-2: #1b1e28;
+  --cr-line: #262a36; --cr-line-2: #333848;
+  --cr-txt: #eef0f6; --cr-dim: #8b92a6; --cr-dim-2: #5b6072;
+  --cr-accent: #8b7cff; --cr-accent-bright: #a99dff;
+  /* lustro tokenów .gd (reużyte widżety) */
+  --txt: #eef0f6; --dim: #8b92a6; --dim-2: #5b6072;
+  --panel: #14161e; --panel-2: #1b1e28; --line: #262a36; --line-strong: #333848;
+  --iris: #8b7cff; --iris-soft: #a99dff; --ink: #0a0b0f; --ink-2: #14161e;
+  color-scheme: dark;
 }
 
-/* Karty = matowe szkło, przez które przebija żywy gradient. */
-.cr .cr-panel {
-  background: var(--glass) !important;
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-edge);
-  border-radius: 20px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 38px rgba(6, 6, 20, 0.5);
+/* --- JEDEN styl karty dla WSZYSTKIEGO: solid, hairline, 18px, bez blura --- */
+.cr .cr-panel, .cr .cr-hero, .cr .cr-plstrip, .cr .cr-strat, .cr .cr-doing,
+.cr .cr-vshort, .cr .cr-verdict, .cr .cr-vs, .cr .cr-band, .cr .cr-live-banner,
+.cr .gd-pcard, .cr .gd-dec {
+  background: var(--cr-panel) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  border: 1px solid var(--cr-line) !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
 }
-
-/* Nagłówek + nawigacja: półprzezroczyste, BEZ backdrop-filter — autorzy celowo
-   dali solidny nagłówek dla płynności scrolla; tu tylko lekko odsłaniamy ruch. */
-.cr .cr-header { background: rgba(9, 11, 19, 0.86) !important; border-bottom: 0.5px solid var(--glass-edge); }
-
-/* Aktywna zakładka — gradient akcentu. */
-.cr .cr-tab.on {
-  background: linear-gradient(135deg, var(--cr-accent), var(--cr-accent-bright));
-  color: #fff;
-  box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--cr-accent) 60%, transparent);
+.cr .cr-metric, .cr .cr-mini, .cr .cr-pulse {
+  background: var(--cr-panel) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  border: 1px solid var(--cr-line) !important;
+  border-radius: 14px !important; box-shadow: none !important;
 }
+/* hero: subtelny gradient (jak w referencji), nie jaskrawy */
+.cr .cr-hero { background: linear-gradient(160deg, #1a1d27, #14161e) !important; }
 
-/* FAB STER — gradient akcentu + głębszy cień (stan domyślny). */
-.cr .cr-fab:not(.paused):not(.halt) {
-  background: linear-gradient(140deg, var(--cr-accent), var(--cr-accent-bright));
-  color: #fff;
-  box-shadow: 0 12px 30px -6px color-mix(in srgb, var(--cr-accent) 60%, transparent);
-  border-radius: 16px;
-}
+/* karty akcentowane — delikatny tint znaczeniowy na tej samej solidnej bazie */
+.cr .cr-live-banner { background: color-mix(in srgb, var(--cr-down) 8%, var(--cr-panel)) !important; border-color: color-mix(in srgb, var(--cr-down) 40%, var(--cr-line)) !important; }
+.cr .cr-verdict.go { border-color: color-mix(in srgb, var(--cr-up) 42%, var(--cr-line)) !important; background: color-mix(in srgb, var(--cr-up) 7%, var(--cr-panel)) !important; }
+.cr .cr-verdict.no { border-color: color-mix(in srgb, var(--cr-down) 42%, var(--cr-line)) !important; background: color-mix(in srgb, var(--cr-down) 7%, var(--cr-panel)) !important; }
+.cr .cr-verdict.wait { border-color: color-mix(in srgb, var(--cr-warn) 38%, var(--cr-line)) !important; background: color-mix(in srgb, var(--cr-warn) 6%, var(--cr-panel)) !important; }
+.cr .cr-doing { border-left: 3px solid var(--cr-accent) !important; }
 
-/* Szuflada STER + przyciemnienie tła = szkło. */
-.cr-drawer {
-  background: var(--glass-strong) !important;
-  -webkit-backdrop-filter: saturate(180%) blur(30px);
-  backdrop-filter: saturate(180%) blur(30px);
-  border-left: 1px solid var(--glass-edge);
-}
-.cr-scrim { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+/* --- Nagłówek: solid, spokojny --- */
+.cr .cr-header { background: #0d0e13 !important; border-bottom: 1px solid var(--cr-line); }
 
-/* Toasty = szkło. */
-.cr .gd-toast {
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border-radius: 16px;
-}
-
-/* =============================================================================
-   FAZA 2 — dolny tab-bar iOS, ekran Statystyki, kontrolki, login, tryb jasny.
-   ============================================================================= */
-
-/* ---- Dolny tab-bar ---- */
+/* --- Dolny tab-bar iOS: solid --- */
 .cr .cr-nav.ios-tabbar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
-  display: flex; gap: 0; overflow: visible;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; display: flex; overflow: visible;
   padding: 7px max(6px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-right));
-  background: rgba(9, 11, 19, 0.8);
-  -webkit-backdrop-filter: saturate(180%) blur(26px); backdrop-filter: saturate(180%) blur(26px);
-  border-top: 0.5px solid var(--glass-edge);
+  background: #0d0e13; border-top: 1px solid var(--cr-line);
 }
 .cr .cr-nav.ios-tabbar .cr-tab {
-  flex: 1; flex-direction: column; align-items: center; gap: 2px; padding: 3px 0;
-  background: none; border: none; border-radius: 10px; position: relative;
-  color: var(--cr-dim-2); font-size: 0.58rem; font-weight: 700;
+  flex: 1; flex-direction: column; align-items: center; gap: 2px; padding: 3px 0; position: relative;
+  background: none; border: none; color: var(--cr-dim-2); font-size: 0.58rem; font-weight: 700;
 }
 .cr .cr-nav.ios-tabbar .cr-tab.on { background: none !important; color: var(--cr-accent); box-shadow: none !important; }
 .cr .cr-nav.ios-tabbar .ios-ic svg { width: 24px; height: 24px; display: block; }
 .cr .cr-nav.ios-tabbar .ios-lb { letter-spacing: 0.2px; }
 .cr .cr-nav.ios-tabbar .badge.up { position: absolute; top: -1px; right: calc(50% - 22px); }
 
-/* FAB ponad tab-barem (żeby się nie nakładały) */
-.cr .cr-fab { bottom: calc(78px + env(safe-area-inset-bottom)) !important; }
+/* FAB nad tab-barem */
+.cr .cr-fab:not(.paused):not(.halt) {
+  bottom: calc(78px + env(safe-area-inset-bottom)) !important;
+  background: var(--cr-accent) !important; color: #fff; border-radius: 14px;
+  box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--cr-accent) 55%, transparent);
+}
+.cr .cr-fab { bottom: calc(78px + env(safe-area-inset-bottom)) !important; border-radius: 14px; }
 
-/* ---- Pływające kontrolki: dźwięk + motyw ---- */
+/* --- Pływające kontrolki dźwięk/motyw --- */
 .ios-topctl {
   position: fixed; left: calc(12px + env(safe-area-inset-left)); bottom: calc(88px + env(safe-area-inset-bottom));
   top: auto; right: auto; z-index: 58; display: flex; flex-direction: column; gap: 8px;
 }
 .ios-cbtn {
-  width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--glass-edge);
-  background: var(--glass-strong); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  color: var(--cr-txt); font-size: 14px; cursor: pointer; display: grid; place-items: center; line-height: 1;
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--cr-line);
+  background: var(--cr-panel); color: var(--cr-txt); font-size: 14px; cursor: pointer;
+  display: grid; place-items: center; line-height: 1;
 }
 
-/* ---- Segment (Statystyki) ---- */
-.ios-seg { display: flex; background: var(--cr-panel-2); border-radius: 11px; padding: 3px; margin: 6px 0 14px; }
-.ios-seg button { flex: 1; border: none; background: none; color: var(--cr-txt); padding: 8px; border-radius: 9px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-.ios-seg button[aria-selected="true"] { background: linear-gradient(135deg, var(--cr-accent), var(--cr-accent-bright)); color: #fff; }
-
-/* ---- Login (poza .cr) ---- */
-.login-card {
-  background: rgba(20, 22, 36, 0.6) !important;
-  -webkit-backdrop-filter: saturate(180%) blur(26px); backdrop-filter: saturate(180%) blur(26px);
-  border: 1px solid rgba(255, 255, 255, 0.14) !important; border-radius: 24px !important;
-}
-.login-form input { border-radius: 13px !important; }
-.btn-primary.login-submit { background: linear-gradient(135deg, #6a7bff, #9b8cff) !important; border-radius: 13px !important; border: none !important; }
+/* --- Szuflada STER + scrim (solid) --- */
+.cr-drawer { background: #0d0e13 !important; border-left: 1px solid var(--cr-line); }
 
 /* =============================================================================
-   TRYB JASNY — przestrojenie tokenów (design jest tokenowy, więc większość
-   widżetów adaptuje się automatycznie).
+   STATYSTYKI — gęste, czytelne listy (solid, bez blura)
    ============================================================================= */
-:root[data-theme="light"] body { background: #e9ecf3; }
-:root[data-theme="light"] .cr {
-  --cr-bg: #eef1f8; --cr-bg-2: #e7ebf5; --cr-panel: #ffffff; --cr-panel-2: #eef1f8;
-  --cr-line: rgba(60, 70, 120, 0.12); --cr-line-2: rgba(60, 70, 120, 0.2);
-  --cr-txt: #0f1222; --cr-dim: #4a5270; --cr-dim-2: #8089a6;
-  --cr-up: #1aa06a; --cr-down: #e23850; --cr-warn: #c67c12;
-  --cr-accent: #5a6cff; --cr-accent-bright: #7b86ff;
-  --txt: #0f1222; --dim: #4a5270; --dim-2: #8089a6;
-  --mint: #1aa06a; --mint-soft: #4cc392; --rose: #e23850; --rose-soft: #ef7384;
-  --gold: #c67c12; --amber: #c67c12; --iris: #5a6cff; --iris-soft: #7b86ff;
-  --ink: #0f1222; --ink-2: #ffffff; --panel: #ffffff; --panel-2: #eef1f8;
-  --line: rgba(60, 70, 120, 0.12); --line-strong: rgba(60, 70, 120, 0.2);
-  --glass: rgba(255, 255, 255, 0.52); --glass-strong: rgba(255, 255, 255, 0.66); --glass-edge: rgba(255, 255, 255, 0.75);
-  color-scheme: light;
-}
-:root[data-theme="light"] .cr .cr-header { background: rgba(240, 242, 250, 0.82) !important; }
-:root[data-theme="light"] .cr .cr-nav.ios-tabbar { background: rgba(240, 242, 250, 0.82); }
-:root[data-theme="light"] .cr .cr-panel { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 12px 30px rgba(60, 70, 120, 0.12); }
+.ios-seg { display: flex; background: var(--cr-panel-2); border-radius: 11px; padding: 3px; margin: 6px 0 14px; }
+.ios-seg button { flex: 1; border: none; background: none; color: var(--cr-txt); padding: 8px; border-radius: 9px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+.ios-seg button[aria-selected="true"] { background: var(--cr-accent); color: #fff; }
 
-/* ---- Statystyki: gęste, czytelne listy ---- */
 .cr .ios-stat-hero { display: flex; align-items: center; gap: 16px; padding: 16px; }
 .cr .ios-hero-nums { flex: 1; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
 .cr .ios-hero-nums > div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
@@ -158,54 +110,43 @@ body { background: #06060e; }
 .cr .ios-hero-nums .v.down { color: var(--cr-down); }
 
 .cr .ios-rows { padding: 2px 0; }
-.cr .ios-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 0.5px solid var(--cr-line); }
+.cr .ios-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--cr-line); }
 .cr .ios-rows > .ios-row:last-child, .cr .ios-rows > .ios-symrow:last-child { border-bottom: none; }
 .cr .ios-row .k { font-size: 0.82rem; color: var(--cr-dim); font-weight: 500; }
 .cr .ios-row .v { font-size: 0.9rem; font-weight: 700; color: var(--cr-txt); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .cr .ios-row .v.up { color: var(--cr-up); }
 .cr .ios-row .v.down { color: var(--cr-down); }
 
-.cr .ios-symrow { display: flex; align-items: center; gap: 10px; padding: 9px 16px; border-bottom: 0.5px solid var(--cr-line); }
+.cr .ios-symrow { display: flex; align-items: center; gap: 10px; padding: 9px 16px; border-bottom: 1px solid var(--cr-line); }
 .cr .ios-symrow .sym { flex: 0 0 60px; font-size: 0.8rem; font-weight: 800; color: var(--cr-txt); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cr .ios-symrow .meta { flex: 0 0 70px; font-size: 0.64rem; color: var(--cr-dim-2); white-space: nowrap; }
 .cr .ios-symrow .track { flex: 1; height: 8px; border-radius: 5px; background: var(--cr-panel-2); overflow: hidden; min-width: 0; }
 .cr .ios-symrow .track .fill { height: 100%; border-radius: 5px; }
 .cr .ios-symrow .val { width: 70px; text-align: right; font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+/* --- Login: solid, spójny --- */
+.login-card { background: #14161e !important; border: 1px solid #262a36 !important; border-radius: 20px !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.login-form input { border-radius: 13px !important; }
+.btn-primary.login-submit { background: #8b7cff !important; border-radius: 13px !important; border: none !important; }
+
 /* =============================================================================
-   FAZA 3 — SPÓJNOŚĆ: jeden język kart (liquid glass) dla CAŁEGO cockpitu.
-   Dotąd tylko .cr-panel było szkłem, a ~15 innych klas kart zostało na starym
-   nieprzezroczystym tle z różnymi promieniami — stąd „niespójne/niedorobione".
-   Tu ujednolicamy materiał, promień, obramowanie i cień. (Tylko wygląd.)
+   TRYB JASNY — czysty, spokojny (solid, nie szkło)
    ============================================================================= */
-
-/* Duże karty — szkło, promień 18 */
-.cr .cr-panel, .cr .cr-hero, .cr .cr-plstrip, .cr .cr-strat, .cr .cr-doing,
-.cr .cr-vshort, .cr .cr-verdict, .cr .cr-vs, .cr .cr-band, .cr .cr-live-banner,
-.cr .gd-pcard, .cr .gd-dec {
-  background: var(--glass) !important;
-  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-edge) !important;
-  border-radius: 18px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 32px rgba(6, 6, 20, 0.42) !important;
+:root[data-theme="light"] body,
+:root[data-theme="light"] .cr,
+:root[data-theme="light"] .cr-root { background: #f2f3f7 !important; }
+:root[data-theme="light"] .cr {
+  --cr-bg: #f2f3f7; --cr-bg-2: #eceef5;
+  --cr-panel: #ffffff; --cr-panel-2: #f2f3f7;
+  --cr-line: #e4e7ef; --cr-line-2: #d3d8e4;
+  --cr-txt: #11141c; --cr-dim: #5b6270; --cr-dim-2: #8a90a0;
+  --cr-accent: #6a5cff; --cr-accent-bright: #8b7cff;
+  --txt: #11141c; --dim: #5b6270; --dim-2: #8a90a0;
+  --panel: #ffffff; --panel-2: #f2f3f7; --line: #e4e7ef; --line-strong: #d3d8e4;
+  --iris: #6a5cff; --iris-soft: #8b7cff; --ink: #11141c; --ink-2: #ffffff;
+  color-scheme: light;
 }
-
-/* Małe kafle — ten sam materiał, promień 14 */
-.cr .cr-metric, .cr .cr-mini, .cr .cr-pulse {
-  background: var(--glass) !important;
-  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-edge) !important;
-  border-radius: 14px !important;
-  box-shadow: 0 6px 18px rgba(6, 6, 20, 0.3) !important;
-}
-
-/* Karty akcentowane — szklana baza + kolorowa ramka ZNACZENIOWA (spójnie) */
-.cr .cr-live-banner { border-color: color-mix(in srgb, var(--cr-down) 55%, var(--glass-edge)) !important; background: color-mix(in srgb, var(--cr-down) 12%, var(--glass)) !important; }
-.cr .cr-verdict.go { border-color: color-mix(in srgb, var(--cr-up) 50%, var(--glass-edge)) !important; background: color-mix(in srgb, var(--cr-up) 10%, var(--glass)) !important; }
-.cr .cr-verdict.no { border-color: color-mix(in srgb, var(--cr-down) 50%, var(--glass-edge)) !important; background: color-mix(in srgb, var(--cr-down) 10%, var(--glass)) !important; }
-.cr .cr-verdict.wait { border-color: color-mix(in srgb, var(--cr-warn) 45%, var(--glass-edge)) !important; background: color-mix(in srgb, var(--cr-warn) 9%, var(--glass)) !important; }
-.cr .cr-doing { border-left: 3px solid var(--cr-accent) !important; }
-
-/* Spójny odstęp między kartami (kilka klas miało własne margin-bottom) */
-.cr .cr-panel, .cr .cr-hero, .cr .cr-plstrip, .cr .cr-strat, .cr .cr-doing,
-.cr .cr-vshort, .cr .cr-verdict, .cr .cr-vs, .cr .cr-live-banner { margin-bottom: 12px !important; }
+:root[data-theme="light"] .cr .cr-header,
+:root[data-theme="light"] .cr .cr-nav.ios-tabbar { background: #ffffff !important; }
+:root[data-theme="light"] .cr .cr-drawer { background: #ffffff !important; }
+:root[data-theme="light"] .cr .cr-hero { background: linear-gradient(160deg, #ffffff, #f2f3f7) !important; }
