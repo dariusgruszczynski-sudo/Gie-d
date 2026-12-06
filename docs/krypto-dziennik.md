@@ -37,6 +37,18 @@ czy realne $1k — te same %).
 
 > Dopisywany co tydzień przez nadzór. Najnowszy na górze.
 
+### Tydzień 9 — 2026-12-06 (krach BTC przyspiesza; silnik słusznie w gotówce cały tydzień)
+**Główny wniosek: bezczynność dalej uzasadniona — gotówka WYGRYWA krach, a nie tylko „stoi".**
+- **Stan konta:** equity **€209,32**, cała gotówka, **0 pozycji**. Silnik żywy, nie-halt, rekoncyliacja OK, peak €209,39, podłoga ~€171. Build `b50165e` (deploy 03.12) żyje. `push_mode=off` — czeka aż właściciel włączy powiadomienia na iPhonie w STER.
+- **Trafność / realized:** **bez zmian** — 17 zamknięć, realized **−€4,06**. **Zero nowych trejdów przez cały tydzień** (ostatni fill 27.11, postój ~8,5 dnia).
+- **vs „trzymanie BTC":** gotówka **mocno bije** — BTC/EUR w tygodniu −21%/7d (do €43,3k, **−30,6% pod SMA50, −36,3%/30d**), dołek €39,9k 05.12. Każdy dzień ciszy = realnie oszczędzone pieniądze.
+- **Koncentracja:** n/d (brak nowych trejdów).
+- **Reżim / bramki:** `RISK-OFF` głębokie, wszystkie longi na altach słusznie zablokowane. Decyzje = same HOLD-gotówka, zero wejść „bez powodu", zero zaciętych wyjść. Silnik zdrowy.
+- **Dostrojono w kodzie w tym tygodniu: NIC.** Tape risk-off, dowodu na „za ciasno" brak → zgodnie z barierami nie luzuję.
+- **Analiza + ESKALACJA (dywersyfikacja poza krypto):** na pytanie właściciela „co kupić zamiast krypto, mniej zmiennego, 24/7" — zbadany **PAXG (złoto tokenizowane)**: korelacja z BTC 0,32, zmienność roczna 27% vs BTC 47%, DD-90d −15% vs −42%. Backtest 38 par/2 lata: dołożenie PAXG do koszyka **+17,7→+26,4% zwrotu, DD 11,8→9,9%, Calmar 0,73→1,27**; walk-forward pokazał, że złoto ratuje dokładnie jedyne stratne okno (−6,6%→+0,4%), nie szkodząc nigdzie. Na pytanie „co jeszcze zwolnić z reżimu" — z całego rynku EUR tylko **TRX** łączy niską korelację (0,33) z niską zmiennością (28%); reszta to albo wysoka beta BTC (0,5–0,86, musi zostać pod reżimem), albo dzikie pompy (vol 120–200%, niska korelacja = szum, nie przystań). Sleeve PAXG+TRX zwolniony z reżimu: +22%, DD 1,5% — **ale na 3–6 trejdach (100% traf. = brak kontrdowodu, nie dowód).** **Decyzja: NIE ruszam bramki reżimu.** Powód: (a) dowód za cienki na luzowanie najmocniejszego zabezpieczenia (+84% alfy), (b) luzowanie zasad bezpieczeństwa w środku krachu to zły moment, (c) gotówka i tak wygrywa. Rekomendacja oddana właścicielowi: ewentualny hedge złotem **ręcznie** (20–30% konta w PAXG przez STER), bota zostawić czysto na krypto; wyjątek reżimu PAXG+TRX na stół dopiero po większej próbie i gdy BTC wróci nad SMA50. **Czeka na decyzję właściciela.**
+
+**Kryteria GO-LIVE — nadal NIE spełnione:** 17 < 50 zamknięć, vs-BTC niemierzalne (próbka), postój w bessie. Werdykt tygodnia: **bez zmian — i prawidłowo; w zjeździe BTC brak transakcji jest najlepszą transakcją. Downside pilnuje podłoga ~€171.**
+
 **Dostrojenie 01.12 (zgoda właściciela „od razu grubiej"):** sizing krypto **30→50% max pozycja** (auto-deploy 25→45, ekspozycja 85→95). Dowód — backtest 18 par/2 lata: **+43→+56% zwrotu, DD 4,7→5,5%, Calmar 4,3→4,6**, trafność bez zmian (strategia tak selektywna, że nie przekoncentrowuje; te same 23 trejdy). Zatrzymane na 50%, NIE 75% (sweet spot Calmara 4,75), bo edge nieudowodniony na żywo + koncentracja na €209 (1 para przy 75% = −7% konta na jednym trejdzie). Do 75% dopiero po ~50 zamknięciach bijących BTC. **Dźwignia: odrzucona** (test „luz bramek" dał −55%/DD 67%; dźwignia dokłada likwidację, która przebija podłogę €172 — podłoga to blokada wejść, nie stop likwidacyjny). **Push:** dodano kontrolkę w STER (hook istniał, brakowało przycisku); wymaga kluczy VAPID na serwerze — w toku auto-generacja, żeby działał bez komend.
 
 ### Tydzień 8 — 2026-11-29 (STARY build się wypłukał; NOWY build = cisza, bo rynek leci w dół — poprawnie)
