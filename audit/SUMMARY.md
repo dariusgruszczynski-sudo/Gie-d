@@ -1,6 +1,6 @@
-# Audyt GielDarek — 2026-12-06T14:56:00Z
+# Audyt GielDarek — 2026-12-07T17:58:23Z
 
-**Wdrożenie:** kod b50165e (zbud. 2026-12-03T20:49Z) · duże zakłady (conviction): true · sufit ryzyka 6.0%
+**Wdrożenie:** kod 50b98d5 (zbud. 2026-12-06T20:48Z) · duże zakłady (conviction): true · sufit ryzyka 6.0%
 
 **Od zmiany strategii (tylko akcje):** 0 zamknięć · trafność —% · zrealizowany $0.0
 **7 dni:** 0 zamknięć · —% · $0.0   |   **30 dni:** 0 · —% · $0.0
