@@ -1,4 +1,4 @@
-# Audyt GielDarek — 2026-12-12T21:20:54Z
+# Audyt GielDarek — 2026-12-13T20:40:14Z
 
 **Wdrożenie:** kod 50b98d5 (zbud. 2026-12-06T20:48Z) · duże zakłady (conviction): true · sufit ryzyka 6.0%
 
@@ -23,30 +23,31 @@
 - próg pewności — baza (env): 0.6 · progresja +0.03/pozycję do sufitu 0.9
 
 ## Dziennik decyzji — dlaczego (NIE) handluje
-- ostatnie 120 decyzji · wykonanych: 15 · odrzuconych: 105
+- ostatnie 120 decyzji · wykonanych: 6 · odrzuconych: 114
 
 **Najczęstsze powody odrzucenia (top):**
-- 100× — Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
+- 92× — Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
+- 17× — Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
 - 5× — brak powodu
 
 **Ostatnie 20 decyzji:**
+- 2026-12-13T20:34:03.594102 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T20:19:03.990098 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T20:04:03.624746 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T19:49:03.631526 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T19:34:14.349892 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T19:19:03.302908 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T19:04:03.659579 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T18:49:13.598491 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T18:34:03.279090 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T18:19:03.518543 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T18:04:14.643741 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T17:49:03.315081 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T17:34:14.886500 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T17:19:03.447133 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T17:04:03.709471 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T16:49:14.674849 — HOLD conf=0.0 trig=price_move ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T16:34:03.821495 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
 - 2026-12-05T19:18:49.852321 — HOLD conf=0.7 trig=manual ⛔ ?
 - 2026-11-30T21:17:57.211908 — HOLD conf=0.0 trig=manual ⛔ ?
 - 2026-11-29T21:13:12.465184 — HOLD conf=0.65 trig=manual ⛔ ?
-- 2026-11-27T21:40:53.757675 — HOLD conf=0.6 trig=manual ⛔ ?
-- 2026-11-27T21:29:30.481671 — HOLD conf=0.6 trig=manual ⛔ ?
-- 2026-11-27T21:22:42.116132 ADA/EUR SELL conf=1.0 trig=price_move ✅WYKONANE
-- 2026-11-27T04:54:31.119511 BCH/EUR SELL conf=1.0 trig=price_move ✅WYKONANE
-- 2026-11-26T22:16:38.192081 WBT/EUR SELL conf=1.0 trig=manual ✅WYKONANE
-- 2026-11-26T21:53:09.713856 RENDER/EUR BUY conf=0.6 trig=news_event ⛔ Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
-- 2026-11-26T21:53:09.667579 LINK/EUR BUY conf=0.6 trig=news_event ⛔ Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
-- 2026-11-26T21:32:03.250726 RENDER/EUR BUY conf=0.6 trig=price_move ⛔ Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
-- 2026-11-26T21:32:03.219151 LINK/EUR BUY conf=0.6 trig=price_move ⛔ Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
-- 2026-11-26T21:31:42.488312 RAY/EUR SELL conf=1.0 trig=price_move ✅WYKONANE
-- 2026-11-26T21:30:39.705630 LINK/EUR SELL conf=1.0 trig=manual ✅WYKONANE
-- 2026-11-26T20:54:48.928567 RENDER/EUR BUY conf=0.6 trig=news_event ⛔ Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
-- 2026-11-26T20:54:48.902915 INJ/EUR BUY conf=0.6 trig=news_event ⛔ Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
-- 2026-11-26T20:54:48.880580 HBAR/EUR BUY conf=0.6 trig=news_event ⛔ Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
-- 2026-11-26T20:39:59.222439 HBAR/EUR BUY conf=0.6 trig=news_event ⛔ Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
-- 2026-11-26T20:24:50.115091 RENDER/EUR BUY conf=0.6 trig=news_event ⛔ Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
-- 2026-11-26T20:09:59.132897 RENDER/EUR BUY conf=0.6 trig=news_event ⛔ Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
