@@ -37,6 +37,17 @@ czy realne $1k — te same %).
 
 > Dopisywany co tydzień przez nadzór. Najnowszy na górze.
 
+### Tydzień 10 — 2026-12-13 (equity spadło do ~€0 i HALT — najpewniej wypłata środków; czeka na potwierdzenie)
+**Główny wniosek: konto wyzerowane i silnik w HALT — wszystko wskazuje na WYPŁATĘ kapitału przez właściciela (rozważał przejście z Krakena na OKI), nie na stratę. Czeka na potwierdzenie.**
+- **Zmiana stanu (13.12):** equity **€209,32 → €0,32**, cała „gotówka" €0,32, **0 pozycji**, peak zresetowany do €0,32, `is_halted=True`. Rekoncyliacja **OK** (ledger i broker oba ~0 → środki realnie opuściły konto, to nie bug ani strata handlowa: realized nadal −€4,06, zero otwartych pozycji).
+- **Interpretacja:** w tym tygodniu właściciel kilkukrotnie analizował porzucenie Krakena i przeniesienie oszczędzania na polskie OKI (plan DCA w globalne ETF-y + obligacje, horyzont emerytalny). Zerowy stan + HALT jest spójny z wyprowadzeniem €209 z Krakena. **Nie potwierdzone wprost — zapytałem.**
+- **Realized / trafność / vs BTC:** bez zmian przez cały tydzień handlu — 17 zamknięć, realized −€4,06, zero nowych trejdów (ostatni fill 27.11, ~16 dni postoju przed zerowaniem). BTC/EUR odbił do ~€44,5k, ale wciąż −24% pod SMA50; reżim `RISK-OFF` do końca trzymał longi zablokowane — poprawnie.
+- **Stan silnika:** HALT z powodu braku kapitału (zachowanie prawidłowe — bez środków nie ma czego handlować), nie awaria. Build `50b98d5` żyje.
+- **Dostrojono: NIC.** Tydzień zdominowany analizą strategiczną poza botem (OKI): symulator DCA na realnych danych (globalny mix 70/20/10 mediana +11%/3lata, DD −9%; 100% polskie akcje mediana tylko +5% i 42% okien na stracie — GPW historycznie słaby rynek), oraz twarda matematyka FIRE (2000 zł/mies od zera przez 15 lat ≈ 500 tys. zł, ~15% celu „10k/mies do 50-tki" — wąskie gardło to rata oszczędzania, nie dobór ETF-a).
+- **Otwarte wątki:** (1) potwierdzić wypłatę i czy wyłączyć ten trigger; (2) PAXG/TRX zwolnienie z reżimu — nieaktualne, jeśli bot wygaszony; (3) push `off`.
+
+**Kryteria GO-LIVE:** bezprzedmiotowe przy zerowym koncie. Werdykt tygodnia: **bot najpewniej wygaszony decyzją właściciela (kapitał wyprowadzony) — nie strata. Downside zerowy (nie ma czego stracić). Czekam na potwierdzenie przed ewentualnym wyłączeniem nadzoru.**
+
 ### Tydzień 9 — 2026-12-06 (krach BTC przyspiesza; silnik słusznie w gotówce cały tydzień)
 **Główny wniosek: bezczynność dalej uzasadniona — gotówka WYGRYWA krach, a nie tylko „stoi".**
 - **Stan konta:** equity **€209,32**, cała gotówka, **0 pozycji**. Silnik żywy, nie-halt, rekoncyliacja OK, peak €209,39, podłoga ~€171. Build `b50165e` (deploy 03.12) żyje. `push_mode=off` — czeka aż właściciel włączy powiadomienia na iPhonie w STER.
