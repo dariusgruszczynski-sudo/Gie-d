@@ -1,6 +1,6 @@
-# Audyt GielDarek — 2026-12-13T20:40:14Z
+# Audyt GielDarek — 2026-12-14T23:59:39Z
 
-**Wdrożenie:** kod 50b98d5 (zbud. 2026-12-06T20:48Z) · duże zakłady (conviction): true · sufit ryzyka 6.0%
+**Wdrożenie:** kod 65410c0 (zbud. 2026-12-13T20:49Z) · duże zakłady (conviction): true · sufit ryzyka 6.0%
 
 **Od zmiany strategii (tylko akcje):** 0 zamknięć · trafność —% · zrealizowany $0.0
 **7 dni:** 0 zamknięć · —% · $0.0   |   **30 dni:** 0 · —% · $0.0
@@ -26,11 +26,24 @@
 - ostatnie 120 decyzji · wykonanych: 6 · odrzuconych: 114
 
 **Najczęstsze powody odrzucenia (top):**
-- 92× — Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
-- 17× — Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 79× — Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
+- 30× — Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
 - 5× — brak powodu
 
 **Ostatnie 20 decyzji:**
+- 2026-12-13T23:50:07.950521 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T23:34:57.658657 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T23:19:57.732865 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T23:05:08.092925 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T22:49:57.565399 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T22:34:57.946908 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T22:20:07.789544 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T22:04:57.319464 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T21:50:08.751918 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T21:34:57.719083 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T21:19:57.942234 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T21:05:09.812421 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 2026-12-13T20:49:14.526254 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
 - 2026-12-13T20:34:03.594102 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
 - 2026-12-13T20:19:03.990098 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
 - 2026-12-13T20:04:03.624746 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
@@ -38,16 +51,3 @@
 - 2026-12-13T19:34:14.349892 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
 - 2026-12-13T19:19:03.302908 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
 - 2026-12-13T19:04:03.659579 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
-- 2026-12-13T18:49:13.598491 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
-- 2026-12-13T18:34:03.279090 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
-- 2026-12-13T18:19:03.518543 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
-- 2026-12-13T18:04:14.643741 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
-- 2026-12-13T17:49:03.315081 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
-- 2026-12-13T17:34:14.886500 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
-- 2026-12-13T17:19:03.447133 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
-- 2026-12-13T17:04:03.709471 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
-- 2026-12-13T16:49:14.674849 — HOLD conf=0.0 trig=price_move ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
-- 2026-12-13T16:34:03.821495 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
-- 2026-12-05T19:18:49.852321 — HOLD conf=0.7 trig=manual ⛔ ?
-- 2026-11-30T21:17:57.211908 — HOLD conf=0.0 trig=manual ⛔ ?
-- 2026-11-29T21:13:12.465184 — HOLD conf=0.65 trig=manual ⛔ ?
