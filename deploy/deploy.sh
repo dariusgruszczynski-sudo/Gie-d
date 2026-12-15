@@ -40,6 +40,12 @@ if [ -z "${GIELD_DEPLOY_REEXEC:-}" ]; then
   exec bash "$ROOT/deploy/deploy.sh" "$@"
 fi
 
+# --- 1b) Asystent OKI (osobna apka) -------------------------------------------
+# Jednorazowo zakłada na serwerze timer synchronizacji Asystenta OKI (prywatne repo
+# OKI-). Używa wyłącznie własnych nazw (oki-asystent-sync), przy kolizji nic nie
+# robi i ZAWSZE kończy się sukcesem -- nie może zatrzymać ani zepsuć tego deployu.
+timeout 120 bash "$ROOT/deploy/oki-bootstrap.sh" || echo "   (oki-bootstrap pominięty)"
+
 # --- 2) .env: wymuś nie-sekretne knoby (idempotentnie) ---------------------
 setenv() { # setenv KEY VALUE FILE
   local k="$1" v="$2" f="$3"
