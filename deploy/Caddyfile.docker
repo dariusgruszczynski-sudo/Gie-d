@@ -8,6 +8,8 @@
 #   - Śpiewnik               -> spiewnik.46.225.229.113.sslip.io  -> host:8090 (osobny stack)
 #   - Zdrowie / fit-tracker  -> zdrowie.46.225.229.113.sslip.io   -> host:8001 (osobna apka)
 #   - Nauka IT               -> it.46.225.229.113.sslip.io        -> host:8002 (osobna apka)
+#   - Portal OKI             -> oki.46.225.229.113.sslip.io       -> host:8097 (usługa systemd
+#                               oki-asystent-portal, słucha tylko na adresie docker0; ma własne logowanie)
 #
 # ROZDZIELENIE + BEZPIECZEŃSTWO: tylko GielDarek jest w TYM projekcie compose
 # (app:8000). Śpiewnik, fit-tracker i Nauka IT to SAMODZIELNE stacki/procesy
@@ -63,4 +65,12 @@ it.46.225.229.113.sslip.io {
 	#     darek WKLEJ_TU_HASH_BCRYPT
 	# }
 	reverse_proxy host.docker.internal:8002
+}
+
+# --- Portal OKI (usługa systemd z prywatnego repo OKI-, port 8097 tylko na mostku docker0) ---
+# Portal ma własne logowanie (hasło + sesja), więc bez basic_auth.
+oki.46.225.229.113.sslip.io {
+	import sec
+	encode zstd gzip
+	reverse_proxy host.docker.internal:8097
 }

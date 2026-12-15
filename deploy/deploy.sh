@@ -232,6 +232,35 @@ build_with_retry app-staging || echo "   UWAGA: staging build nieudany -- prod d
 reconnect_caddy
 trap - EXIT
 
+# --- 3b) Caddy: nowy Caddyfile -> walidacja, potem odtworzenie kontenera -----
+# Caddyfile jest podpięty jako POJEDYNCZY plik (bind mount). Po `git reset` to nowy
+# plik (nowy inode), a kontener dalej widzi STARY -- więc zmiana Caddyfile nie
+# wchodziła bez ręcznego restartu. Tu: gdy treść się zmieniła, najpierw
+# `caddy validate` w jednorazowym kontenerze (bez sieci); tylko poprawny plik
+# odtwarza kontener Caddy (certy zostają w wolumenie caddy_data). Niepoprawny =
+# zostaje stary, działający Caddy.
+odswiez_caddy() {
+  local f="$ROOT/deploy/Caddyfile.docker" znak="$ROOT/.last_caddyfile_sha" nowy
+  [ -f "$f" ] && [ -f "$ROOT/deploy/docker-compose.caddy.yml" ] || return 0
+  nowy="$(sha256sum "$f" | cut -c1-16)"
+  [ "$nowy" = "$(cat "$znak" 2>/dev/null)" ] && return 0
+  if docker run --rm --network none -v "$f:/etc/caddy/Caddyfile:ro" caddy:2 \
+       caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/tmp/caddy-validate.log 2>&1; then
+    if $COMPOSE up -d --no-deps --force-recreate caddy; then
+      echo "$nowy" > "$znak"
+      echo "   Caddy odtworzony z nowym Caddyfile"
+    fi
+  else
+    echo "   !! Caddyfile NIEPOPRAWNY -- zostaje poprzedni Caddy:"; tail -5 /tmp/caddy-validate.log | sed 's/^/      /'
+  fi
+}
+odswiez_caddy || echo "   (odświeżenie Caddy pominięte)"
+# Raport Asystenta OKI (prywatny kanał diagnostyczny; skrypt z prywatnego repo, tylko odczyt).
+if [ -x /opt/oki-asystent/diag.sh ]; then
+  sleep 30   # czas na wystawienie certyfikatu dla nowej nazwy
+  timeout 90 /opt/oki-asystent/diag.sh "po deployu Gie-d" >/dev/null 2>&1 || true
+fi
+
 # --- 4) Health -------------------------------------------------------------
 echo "==> Status kontenerów"
 $COMPOSE ps
