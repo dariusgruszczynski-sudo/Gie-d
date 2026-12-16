@@ -1,4 +1,4 @@
-# Audyt GielDarek — 2026-12-16T06:27:11Z
+# Audyt GielDarek — 2026-12-16T16:30:54Z
 
 **Wdrożenie:** kod fafb7dd (zbud. 2026-12-15T21:34Z) · duże zakłady (conviction): true · sufit ryzyka 6.0%
 
@@ -26,11 +26,12 @@
 - ostatnie 120 decyzji · wykonanych: 6 · odrzuconych: 114
 
 **Najczęstsze powody odrzucenia (top):**
-- 79× — Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
+- 78× — Limit nowych wejść na dziś osiągnięty (5) — nowe BUY wstrzymane do jutra (anty-churn)
 - 30× — Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
-- 5× — brak powodu
+- 6× — brak powodu
 
 **Ostatnie 20 decyzji:**
+- 2026-12-16T09:19:33.179148 — HOLD conf=0.0 trig=scheduled_daily ⛔ ?
 - 2026-12-13T23:50:07.950521 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
 - 2026-12-13T23:34:57.658657 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
 - 2026-12-13T23:19:57.732865 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
@@ -50,4 +51,3 @@
 - 2026-12-13T19:49:03.631526 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
 - 2026-12-13T19:34:14.349892 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
 - 2026-12-13T19:19:03.302908 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
-- 2026-12-13T19:04:03.659579 — HOLD conf=0.0 trig=news_event ⛔ Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
