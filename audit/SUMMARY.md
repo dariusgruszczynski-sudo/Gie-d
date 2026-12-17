@@ -1,4 +1,4 @@
-# Audyt GielDarek — 2026-12-17T18:19:15Z
+# Audyt GielDarek — 2026-12-17T22:44:06Z
 
 **Wdrożenie:** kod fafb7dd (zbud. 2026-12-15T21:34Z) · duże zakłady (conviction): true · sufit ryzyka 6.0%
 
@@ -26,28 +26,28 @@
 - ostatnie 120 decyzji · wykonanych: 0 · odrzuconych: 120
 
 **Najczęstsze powody odrzucenia (top):**
-- 84× — Automat (crypto) zapauzowany ręcznie
-- 30× — Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
-- 6× — brak powodu
+- 102× — Automat (crypto) zapauzowany ręcznie
+- 17× — Dzienny limit strat przekroczony: -99.8% (limit 30.0%)
+- 1× — brak powodu
 
 **Ostatnie 20 decyzji:**
+- 2026-12-17T22:34:33.394533 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T22:19:33.438579 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T22:04:33.249514 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T21:49:43.177432 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T21:34:33.351391 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T21:19:33.363752 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T21:04:43.197170 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T20:49:33.480285 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T20:34:33.076679 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T20:19:43.142016 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T20:04:33.662392 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T19:49:33.627439 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T19:34:33.507388 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T19:19:43.285027 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T19:04:33.018888 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T18:49:33.205267 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T18:34:43.764103 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
+- 2026-12-17T18:19:32.907410 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
 - 2026-12-17T18:04:33.534260 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
 - 2026-12-17T17:49:43.988577 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T17:34:33.028981 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T17:19:43.602208 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T17:04:33.879966 — HOLD conf=0.0 trig=price_move ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T16:49:33.382741 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T16:34:44.072482 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T16:19:32.943406 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T16:04:44.167241 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T15:49:33.370038 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T15:34:44.189068 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T15:19:33.144130 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T15:04:33.294782 — HOLD conf=0.0 trig=price_move ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T14:49:43.927620 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T14:34:33.260925 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T14:19:43.658476 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T14:04:33.526005 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T13:49:33.449483 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T13:34:43.359982 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
-- 2026-12-17T13:19:33.312659 — HOLD conf=0.0 trig=scheduled_daily ⛔ Automat (crypto) zapauzowany ręcznie
