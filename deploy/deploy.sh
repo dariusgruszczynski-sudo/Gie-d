@@ -225,12 +225,24 @@ reconnect_caddy() {
   $COMPOSE up -d caddy 2>/dev/null && echo "   Caddy podpięty do sieci proda (HTTPS OK)" \
     || echo "   (Caddy pominięty -- brak pliku caddy albo portów 80/443)"
 }
-trap reconnect_caddy EXIT
-build_with_retry app || { echo "!! PROD build nieudany po 3 próbach -- zostaje poprzednia wersja (Caddy i tak podpięty)"; exit 1; }
-build_with_retry app-staging || echo "   UWAGA: staging build nieudany -- prod działa, staging pominięty."
-# Upewnij się, że Caddy (HTTPS) stoi i jest na aktualnej sieci proda.
-reconnect_caddy
-trap - EXIT
+# WYŁĄCZNIK: plik deploy/WYLACZONY = GielDarek wyłączony przez właściciela (nie używa go).
+# Usuwamy wtedy kontenery app i app-staging (wolumeny z danymi ZOSTAJĄ), a Caddy
+# podnosimy z --no-deps (bez tego depends_on: app znów uruchomiłby bota). HTTPS dla
+# pozostałych stron (OKI, śpiewnik, zdrowie, IT) działa dalej. Włączenie z powrotem:
+# usuń plik deploy/WYLACZONY i zrób commit.
+if [ -f "$ROOT/deploy/WYLACZONY" ]; then
+  echo "==> GielDarek WYŁĄCZONY (deploy/WYLACZONY): usuwam kontenery app i app-staging, Caddy zostaje"
+  $COMPOSE rm -s -f app app-staging || echo "   (usuwanie kontenerów: błąd -- sprawdź docker compose ps)"
+  $COMPOSE up -d --no-deps caddy && echo "   Caddy działa (HTTPS dla pozostałych stron OK)" \
+    || echo "   (Caddy pominięty -- brak pliku caddy albo portów 80/443)"
+else
+  trap reconnect_caddy EXIT
+  build_with_retry app || { echo "!! PROD build nieudany po 3 próbach -- zostaje poprzednia wersja (Caddy i tak podpięty)"; exit 1; }
+  build_with_retry app-staging || echo "   UWAGA: staging build nieudany -- prod działa, staging pominięty."
+  # Upewnij się, że Caddy (HTTPS) stoi i jest na aktualnej sieci proda.
+  reconnect_caddy
+  trap - EXIT
+fi
 
 # --- 3b) Caddy: nowy Caddyfile -> walidacja, potem odtworzenie kontenera -----
 # Caddyfile jest podpięty jako POJEDYNCZY plik (bind mount). Po `git reset` to nowy
